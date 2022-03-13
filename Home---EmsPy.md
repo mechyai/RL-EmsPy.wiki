@@ -1,4 +1,4 @@
-Welcome to the RL-EmsPy wiki! This is a copy of the Repos README.md
+Welcome to the RL-EmsPy wiki! This is a replica of the Repos main README.md
 
 # A Note to Users...
 **The EmsPy Python package was made to facilitate Reinforcement Learning (RL) algorithm research for developing and testing Building Control Agents (BCAs) for intelligent building and HVAC automation using EnergyPlus's (E+) building energy simulator and wrapping their Energy Management System (EMS) Python API.**
@@ -143,5 +143,5 @@ The rest of the arguments are also automatically passed to the base-callback fun
 Below, is a sample sub-script of EmsPy usage: controlling the thermostat setpoints of a single zone of a 5-Zone Office Building. 
 
 
-### References:
+# References:
 - *(in progress)*
