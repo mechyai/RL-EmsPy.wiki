@@ -1,14 +1,12 @@
 Welcome to the RL-EmsPy wiki! This is a copy of the Repos README.md
 
- # RL - EmsPy (work In Progress...)
-
-### A Note to Users...
+# A Note to Users...
 **The EmsPy Python package was made to facilitate Reinforcement Learning (RL) algorithm research for developing and testing Building Control Agents (BCAs) for intelligent building and HVAC automation using EnergyPlus's (E+) building energy simulator and wrapping their Energy Management System (EMS) Python API.**
 
 *This repo was constructed by someone with little experience with EnergyPlus and software/programming but wanted to 
 assist in creating a simplistic but flexible building 'environment' interface for RL building control research. Any feedback or improvements to the repo is welcomed.* 
 
-### Introduction
+# Introduction
 
 The RL-centered wrapper, **EmsPy**, is meant to simplify and somewhat constrain the EnergyPlus (E+) Energy Management System API (EMS). The popular/intended use of the
 EMS API is to interface with a running E+ building simulation and/or inject custom code, which is not so easily done otherwise. 
@@ -46,7 +44,7 @@ to resemble OpenAI's Gym Environment API. This standardization building models a
 - pyenergyplus Python package (included in E+ download)
 - [openstudio Python package](https://pypi.org/project/openstudio/) (not currently used, but plan to add functionality)
 
-### Overview
+# Overview
 
 The diagram below depicts the RL-interaction-loop within a timestep at simulation runtime. Because of the unchangeable technicalities of the 
 interaction between EMS and the E+ simulator - through the use of callback function(s) and the many calling points available
@@ -77,7 +75,7 @@ through EMS that can be used to build the state and action space of your control
 See the *9.5 EMS Application Guide* and *9.5 Input Output Reference* documents for detailed documentation on these topics at either 
 [EnergyPlus Documentation](https://energyplus.net/documentation) or [Big Ladder Software](https://bigladdersoftware.com/epx/docs/9-5/index.html).
   
-### How to use EmsPy with an E+ Model
+# How to use EmsPy with an E+ Model
  
 This guide provides a *very brief* overview of how to use EmsPy. Please see the Wiki, code documentation, and example scripts for more detailed information. The integration of the control (RL) algorithm and the flow of the calling points and callback functions at runtime is depicted in the image above. The image below loosely
 represents the logic of the **EmsPy** API.
@@ -140,7 +138,7 @@ The diagram above represents the simulation flow and RL integration with calling
 The user-defined `actuation_function` should encapsulate any sort of control algorithm (more than one can be created and linked to unique calling points, but it's likely that only 1 will be used as the entire RL algorithm). Using the methods `BcaEnv.get_ems_data` and `BcaEnv.get_weather_forecast`, to collect state information, a control algorithm/function can be created and its actions returned. In `emspy` using a decorator function, this **Actuation** function will automatically be attached to the standard callback function and linked to the defined calling point. At that calling point during runtime, the actuation function will be ran and the returned actuator dict will be passed to the simulation to update actuator setpoint values. 
 The rest of the arguments are also automatically passed to the base-callback function to dictate the update frequency of observation and actuation. This means that data collection or actuation updates do not need to happen every timestep or in tandem with each other. 
 
-### Example Usage
+# Example Usage
 
 Below, is a sample sub-script of EmsPy usage: controlling the thermostat setpoints of a single zone of a 5-Zone Office Building. 
 
