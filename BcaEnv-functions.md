@@ -1,5 +1,7 @@
 (in progress, storing content just for now, need to udpate)
 
+### Runtime Data Acquisition Functions
+
 ```python
 BcaEnv.get_ems_data(ems_metric_list: list, time_rev_index: list=[0]) -> list
 ```
